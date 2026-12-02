@@ -16,6 +16,7 @@ const categories = [
   ["Electrical", "/electrical"],
   ["Roofing", "/roofing"],
   ["Windows & Doors", "/windows-doors"],
+  ["Cabinet Installation", "/cabinet-installation"],
   ["Contractors & Remodeling", "/contractors-remodeling"],
   ["Landscaping", "/landscaping"],
   ["Property Maintenance", "/property-maintenance"],

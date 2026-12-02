@@ -45,6 +45,7 @@ const getCanonicalBusiness = cache(async (id) => {
 const profileTitleServices = {
   15: "Water Heaters & Repairs",
   30: "Panel & Wiring Services",
+  151: "Cabinet Installation & Flooring",
 };
 
 export async function generateMetadata({ params }) {

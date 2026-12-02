@@ -241,6 +241,7 @@ export default function Home() {
               ["Roofing", "/roofing", "Painting", "/painting"],
               ["Landscaping", "/landscaping", "Concrete", "/concrete"],
               ["Fencing", "/fencing", "Handyman", "/handyman"],
+              ["Cabinet Installation", "/cabinet-installation", "Remodeling", "/contractors-remodeling"],
               ["Appliance Installation", "/appliance-installation", "Plumbing", "/plumbing"],
               ["Windows & Doors", "/windows-doors", "Remodeling", "/contractors-remodeling"],
             ].map(([firstLabel, firstHref, secondLabel, secondHref]) => (

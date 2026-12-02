@@ -18,6 +18,7 @@ export default function HomeSearch() {
     if (!query) return;
 
     let destination = null;
+    const mentionsCabinets = /\bcabinet(?:s|ry)?\b/.test(query);
 
     if (/\b(junk|hauling|dump runs?|haul[- ]?away|garage clean[- ]?outs?|furniture removal|bamn)\b/.test(query)) {
       destination = "/property-maintenance?service=junk-removal";
@@ -29,6 +30,11 @@ export default function HomeSearch() {
       destination = "/property-maintenance?service=pressure-washing";
     } else if (/\b(property|building) maintenance\b/.test(query)) {
       destination = "/property-maintenance";
+
+    } else if (mentionsCabinets && /\b(?:repaint|paint|refinish|stain)\w*/.test(query)) {
+      destination = "/painting?service=cabinet-painting";
+    } else if (mentionsCabinets && /\b(?:install(?:ation|ers?|ing|ed)?|replace(?:ment)?|hang(?:ing)?)\b/.test(query)) {
+      destination = "/cabinet-installation";
 
     // APPLIANCE INSTALLATION — match installation intent before plumbing and electrical.
     } else if (/\b(appliance|appliances|dishwasher|dishwashers|refrigerator|refrigerators|fridge|washer|washers|dryer|dryers|washing machine|range hood|cooktop|stove|oven|microwave)\b/.test(query) && !/\b(repair|broken|fix|diagnos|service call)\b/.test(query)) {
@@ -263,7 +269,7 @@ export default function HomeSearch() {
       </form>
 
       <datalist id="home-service-suggestions">
-        {["Plumbing", "Water heaters", "Drain cleaning", "Heating", "Furnace repair", "Air conditioning", "Electrical", "Roofing", "Remodeling", "Landscaping", "Painting", "Concrete", "Fencing", "Windows & Doors", "Flooring", "Handyman", "Appliance Installation", "Property Maintenance", "Junk Removal & Hauling", "Window Cleaning", "Gutter Cleaning", "Pressure Washing"].map((service) => <option key={service} value={service} />)}
+        {["Plumbing", "Water heaters", "Drain cleaning", "Heating", "Furnace repair", "Air conditioning", "Electrical", "Roofing", "Remodeling", "Landscaping", "Painting", "Concrete", "Fencing", "Windows & Doors", "Flooring", "Handyman", "Cabinet Installation", "Appliance Installation", "Property Maintenance", "Junk Removal & Hauling", "Window Cleaning", "Gutter Cleaning", "Pressure Washing"].map((service) => <option key={service} value={service} />)}
       </datalist>
       <p className="searchHint">
         Try windows, flooring, plumbing, heating, roofing or remodeling

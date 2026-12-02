@@ -312,6 +312,7 @@ export default function GetListedPage() {
                 <option value="landscaping">Landscaping</option>
                 <option value="property-maintenance">Property Maintenance</option>
                 <option value="painting">Painting</option>
+                <option value="cabinet-installation">Cabinet Installation</option>
                 <option value="flooring">Flooring</option>
                 <option value="concrete">Concrete</option>
                 <option value="fencing">Fencing</option>

@@ -42,6 +42,7 @@ const pages = [
   { path: "/concrete", priority: 0.9 },
   { path: "/fencing", priority: 0.9 },
   { path: "/handyman", priority: 0.9 },
+  { path: "/cabinet-installation", priority: 0.8 },
   { path: "/appliance-installation", priority: 0.8 },
 ];
 
