@@ -1,3 +1,4 @@
+import SpotlightCard from "./SpotlightCard";
 import { businessProfilePath } from "../lib/businessProfile";
 
 import { createClient } from "@supabase/supabase-js";
@@ -260,16 +261,16 @@ export default async function CategoryPage({
                 key={business.id}
               >
                 <div className="contractorMain">
+                  {business.featured && <SpotlightCard business={business} />}
                   <div className="contractorTop">
                     <div className="contractorIdentity">
                       <a href={businessProfilePath(business)} aria-label={`View ${business.name} contractor profile`} style={{ display: "flex", alignItems: "center", gap: 14, color: "inherit", textDecoration: "none" }}>
                         <ContractorLogo name={business.name} logoUrl={business.logo_url} logoVerified={business.logo_verified} website={business.website} />
                         <div className="contractorIdentityText">
-                          <div className="businessNameRow"><h2>{business.name}</h2></div>
+                          {!business.featured && <div className="businessNameRow"><h2>{business.name}</h2></div>}
                           <p className="contractorLocation">{business.service_area || "Billings, Montana"}</p>
                         </div>
                       </a>
-                      {business.featured && <span className="featuredBadge">Featured</span>}
                       {business.claimed && <span className="claimedBadge">✓ Claimed</span>}
                     </div>
                     <ContactStatus business={business} card />

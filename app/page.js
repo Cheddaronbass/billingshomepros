@@ -1,3 +1,7 @@
+import HomeSpotlights from "./components/HomeSpotlights";
+
+export const revalidate = 60;
+
 import MountainLogo from "./components/MountainLogo";
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -186,6 +190,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <HomeSpotlights />
 
       <section className="servicesSection" id="services">
         <div className="sectionHeading">
