@@ -21,7 +21,7 @@ export default function CabinetInstallationPage({ searchParams }) {
       heroDescription="Find local help installing kitchen cabinets in Billings, Laurel and the surrounding area."
       eyebrow="LOCAL CABINET INSTALLATION"
       introTitle="Find an installer for your kitchen project"
-      introDescription="Check the installer’s services and service area below. When you request an estimate, mention whether you already have cabinets or need help choosing and ordering them."
+      introDescription={<>Rimrock Cabinet Co lists <a style={{color:"#73d4ff"}} href="https://www.rimrockcabinetandflooring.com/kitchen-cabinet-installation">kitchen installation in Billings and Laurel</a>. Compare the Cherry and Farmhouse kitchens in <a style={{color:"#73d4ff"}} href="https://www.rimrockcabinetandflooring.com/cabinets-gallery">its project gallery</a>. Check the installer’s services and service area below. When you request an estimate, mention whether you already have cabinets or need help choosing and ordering them.</>}
       emptyTitle="No cabinet installers listed yet."
       emptyDescription="Local cabinet installers can apply for a free business listing."
       localGuide={{

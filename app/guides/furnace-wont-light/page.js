@@ -12,7 +12,7 @@ const co="https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-
 const gas="https://www.phmsa.dot.gov/safety-awareness/pipeline/pipeline-leak-recognition-and-what-do";
 export default function FurnaceGuide() {
  return <main className={styles.page}>
-  <header className={styles.header}><Link href="/">Billings Home Pros</Link><Link href="/hvac">Heating &amp; Cooling →</Link></header>
+  <header className={styles.header}><Link href="/">Billings Home Pros</Link><Link href="/hvac/furnace-repair">Furnace repair →</Link></header>
   <article className={styles.wrap}>
    <nav aria-label="Breadcrumb"><Link href="/">Home</Link> / <Link href="/hvac">Heating &amp; Cooling</Link> / Homeowner guide</nav>
    <section className={styles.hero}><p className={styles.eyebrow}>BILLINGS HOMEOWNER GUIDE</p><h1>Furnace won’t light?<br/><span>Start here.</span></h1><p className={styles.lead}>A few safe checks before calling for repair.</p><p>For Billings, Laurel, and Yellowstone County homeowners with a gas furnace that isn’t heating. These checks can help you describe the problem; they cannot diagnose or repair an ignition fault.</p><p className={styles.date}>Sources checked November 4, 2026 · General homeowner information</p></section>

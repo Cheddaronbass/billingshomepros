@@ -218,6 +218,14 @@ export default async function CategoryPage({
           {guideJump && localGuide && <a href={`#${guideJumpTarget}`} style={{display:"inline-block",marginTop:10,color:"#73d4ff",fontWeight:700,textUnderlineOffset:3}}>Homeowner Guide ↓</a>}
         </div>
 
+        {["windows-doors", "fencing"].includes(category) && businesses.some(b => b.claimed) && (
+          <nav aria-label="Claimed contractor profiles" style={{display:"flex",flexWrap:"wrap",gap:12,marginBottom:16}}>
+            <strong>Claimed listings</strong>
+            {businesses.filter(b => b.claimed).map(b => (
+              <a key={b.id} href={businessProfilePath(b)} style={{color:"#73d4ff"}}>{b.name}</a>
+            ))}
+          </nav>
+        )}
         <div className="filterBar">
           {filters.map((filter) => {
             const isActive =

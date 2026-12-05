@@ -57,7 +57,7 @@ export default function HVACPage({ searchParams }) {
       heroDescription="Compare local heating and cooling companies for furnace repair, AC repair, HVAC installation, and maintenance in Billings and nearby communities."
       eyebrow="FIND A LOCAL HVAC PROFESSIONAL"
       introTitle="Find heating and cooling contractors in Billings"
-introDescription="Browse Billings-area HVAC companies offering furnace repair, AC diagnostics, heating and cooling installation, and maintenance. Check each contractor’s listed services, then contact them directly to confirm equipment experience, service area, availability, and written estimates."
+introDescription={<><Link href="/hvac/furnace-repair" style={{display:"block",color:"#73d4ff",fontWeight:800,marginBottom:10}}>No heat? Find Billings furnace repair and after-hours numbers →</Link>Browse Billings-area HVAC companies offering furnace repair, AC diagnostics, heating and cooling installation, and maintenance. Check each contractor’s listed services, then contact them directly to confirm equipment experience, service area, availability, and written estimates.</>}
 seoLink={{
   href: "/hvac/ac-repair",
   label: "Looking for AC repair in Billings? View local AC repair professionals",

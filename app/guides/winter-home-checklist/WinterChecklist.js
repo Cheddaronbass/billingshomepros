@@ -28,10 +28,10 @@ const groups = [
       [
         "heat",
         "Get the furnace ready",
-        "Check or replace the filter using the equipment instructions. Test the thermostat, clear supply and return vents, and arrange service for unusual noises, unreliable heat, or overdue maintenance.",
+        "Check or replace the filter using the equipment instructions. Test the thermostat, clear supply and return vents, and arrange service for unusual noises, unreliable heat, or overdue maintenance. For a breakdown at home, Comfort Heating & Air Conditioning lists 24-hour emergency heating repair in Billings at 406-571-3846. Call to confirm timing and fees.",
         "Have a heating pro investigate gas-appliance problems.",
-        "/hvac",
-        "Find heating pros"
+        "/hvac/furnace-repair",
+        "Find furnace repair & after-hours numbers"
       ],
       [
         "drafts",

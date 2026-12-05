@@ -196,7 +196,7 @@ export default function GetListedPage() {
           <div className="contractorBenefits">
             <span>✓ Local Billings-area visibility</span>
             <span>✓ Showcase your services</span>
-            <span>✓ Receive quote requests</span>
+            <span>✓ BHP reviews homeowner quote requests before forwarding them</span>
           </div>
 
           <div className="listingTrustNote">
@@ -393,7 +393,7 @@ export default function GetListedPage() {
                 <div className="featuredBenefits">
   <span>✓ Priority placement above standard listings</span>
   <span>✓ Featured badge that stands out to homeowners</span>
-<span>✓ Receive homeowner quote requests directly</span>
+<span>✓ BHP reviews homeowner quote requests before forwarding them</span>
 </div>
             <div className="featuredPrice">
               <strong>$29.99</strong>

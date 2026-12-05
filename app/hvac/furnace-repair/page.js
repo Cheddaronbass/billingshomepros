@@ -7,7 +7,6 @@ const afterHoursProviders = [
   ["Ace Heating & Cooling","406-672-2163","hvacbillings.com/","24/7 emergency service"],
   ["ACT Heating & Cooling","406-248-5732","actheatingandcooling.com/contact/","After 4 p.m., voicemail gives the on-call number"],
   ["Central Heating & Air Conditioning","406-245-5424","centralheatingandairmt.com/","24/7 emergency service"],
-  ["Comfort Heating & Air Conditioning","406-571-3846","www.comfortheatingbillings.com/","24-hour emergency service"],
   ["Conditioned Air Systems","406-652-9333","www.casmontana.com/","24/7 HVAC service response"],
   ["Homey Solutions","406-919-5648","homeysolutionsinc.com/","24/7 emergency support"],
   ["Kirby Heating & Cooling","406-500-4789","www.kirbyheatingmt.com/","24/7 emergency HVAC service"],
@@ -18,7 +17,10 @@ const afterHoursProviders = [
 
 function AfterHoursContacts() {
   return <>
-    These companies publish after-hours heating service information for Billings. Call to confirm they service your furnace, when a technician can arrive, and the after-hours fee.
+    <strong>Residential emergency heating repair</strong><br />
+    <a href="https://www.comfortheatingbillings.com/heating/emergency-heating-repair/">Comfort Heating &amp; Air Conditioning</a> advertises 24-hour heating repair for Billings homeowners. Call <a href="tel:+14065713846">406-571-3846</a> to confirm equipment coverage, timing and fees.
+    <br /><br /><strong>Other published after-hours numbers</strong><br />
+    Ask whether the on-call technician takes residential furnace calls at your address.
     <span style={{display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(min(100%, 245px), 1fr))", gap:"16px 24px", marginTop:16}}>
       {afterHoursProviders.map(([name, phone, website, hours]) => (
         <span key={name}>

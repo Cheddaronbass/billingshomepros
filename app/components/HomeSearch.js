@@ -20,7 +20,9 @@ export default function HomeSearch() {
     let destination = null;
     const mentionsCabinets = /\bcabinet(?:s|ry)?\b/.test(query);
 
-    if (/\b(junk|hauling|dump runs?|haul[- ]?away|garage clean[- ]?outs?|furniture removal|bamn)\b/.test(query)) {
+    if (/\b(?:snow[- ]?(?:remov\w*|plow\w*|clear\w*|blow\w*|shovel\w*)|plow(?:ing|ed|s)?|(?:remove|clear|shovel) snow)\b/.test(query)) {
+      destination = "/landscaping?service=snow-removal";
+    } else if (/\b(junk|hauling|dump runs?|haul[- ]?away|garage clean[- ]?outs?|furniture removal|bamn)\b/.test(query)) {
       destination = "/property-maintenance?service=junk-removal";
     } else if (/\b(windows? (clean(?:ing|ers?)?|wash(?:ing|ers?)?)|(?:wash|clean)(?:ing)? (?:my |the )?windows?)\b/.test(query)) {
       destination = "/property-maintenance?service=window-cleaning";

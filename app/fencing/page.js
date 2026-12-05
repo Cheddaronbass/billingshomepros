@@ -58,7 +58,7 @@ export default function FencingPage({ searchParams }) {
       heroDescription="Find local fencing professionals for wood fences, vinyl fences, chain-link fences, installation, and repairs."
       eyebrow="FIND A LOCAL FENCE CONTRACTOR"
       introTitle="Fencing professionals serving the Billings area"
-      introDescription="Browse fencing contractors serving Billings, Laurel, and surrounding communities."
+      introDescription={<>For a leaning gate or a few loose boards, ask for a repair quote. If several posts have failed, compare replacement bids that include tear-out, posts and gates. Wood offers privacy and needs refinishing. Vinyl needs less upkeep. Chain link keeps sightlines open. <Link href="/guides/fence-installation-cost-billings-mt" style={{color:"#73d4ff"}}>Compare Billings fence installation costs →</Link></>}
       emptyTitle="No matching fencing listings yet."
       emptyDescription="Try another fencing service or view all fencing contractors serving the Billings area."
       guideJump
