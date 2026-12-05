@@ -34,7 +34,7 @@ export default function WindowsDoorsPage({ searchParams }) {
       heroDescription="Looking for replacement windows, window repairs, new installation, patio doors or entry doors? Browse local services for Billings, Laurel and Yellowstone County."
       eyebrow="FIND LOCAL WINDOW & DOOR PROS"
       introTitle="Window and door professionals serving Billings"
-      introDescription="If the frame is sound, ask about replacing fogged glass or repairing a latch. For rot or a warped frame, compare full-frame replacement bids that include flashing, trim and disposal. Choose a service below and check each installer’s listed area. For a Laurel address, confirm travel fees and return visits before ordering."
+      introDescription={<>If the frame is sound, ask about replacing fogged glass or repairing a latch. For rot or a warped frame, compare full-frame replacement bids that include flashing, trim and disposal.<br /><br />Two companies list both Billings and Laurel in their service areas. For replacement windows, see <a style={{color:"#73d4ff"}} href="/pros/renewal-by-andersen-of-montana-125">Renewal by Andersen of Montana</a>. For screen repair or storm windows, see <a style={{color:"#73d4ff"}} href="/pros/econo-glass-company-133">Econo Glass Company</a>. Confirm travel fees and return visits before ordering.</>}
       emptyTitle="We're building our Windows & Doors listings."
       emptyDescription="There are no matching window and door businesses in this category yet. Check back or explore general remodeling companies, and confirm directly which services they offer."
       seoLink={{ href: "/contractors-remodeling", label: "Browse remodeling contractors (confirm window and door services directly)" }}
