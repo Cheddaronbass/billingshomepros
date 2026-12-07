@@ -52,7 +52,7 @@ const services = [
   {
     name: "Property Maintenance",
     image: "/windows-doors-montana.jpg",
-    description: "Junk hauling, window and gutter cleaning, pressure washing",
+    description: "House cleaning, junk hauling, window and gutter cleaning, pressure washing",
     href: "/property-maintenance",
     iconPath: "M3 11l9-8 9 8 M5 10v11h14V10 M10 21v-7h4v7",
     theme: "property-maintenance",

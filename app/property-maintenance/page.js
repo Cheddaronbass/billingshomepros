@@ -4,6 +4,7 @@ import { withPageSocial } from "../lib/seoMetadata";
 const path = "/property-maintenance";
 const serviceNames = {
   "junk-removal": "Junk Removal & Hauling",
+  "house-cleaning": "House Cleaning",
   "window-cleaning": "Window Cleaning",
   "gutter-cleaning": "Gutter Cleaning",
   "pressure-washing": "Pressure Washing",
@@ -17,7 +18,7 @@ const filters = [
 
 export const metadata = withPageSocial({
   title: "Property Maintenance in Billings, MT",
-  description: "Browse Billings property maintenance services including junk removal, window cleaning, gutter cleaning, and pressure washing.",
+  description: "Browse Billings property maintenance services including house cleaning, junk removal, window cleaning, gutter cleaning, and pressure washing.",
   alternates: { canonical: path },
 });
 export const dynamic = "force-dynamic";

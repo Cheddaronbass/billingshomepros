@@ -30,6 +30,8 @@ export default function HomeSearch() {
       destination = "/property-maintenance?service=gutter-cleaning";
     } else if (/\b(pressure|power)[- ]wash(?:ing|ers?)?\b/.test(query)) {
       destination = "/property-maintenance?service=pressure-washing";
+    } else if (/\b(?:(?:house|home|residential|deep|move[- ]?(?:in|out))[- ]?clean(?:ing|ers?)|maids?(?: service)?|housekeep(?:ing|ers?))\b/.test(query)) {
+      destination = "/property-maintenance?service=house-cleaning";
     } else if (/\b(property|building) maintenance\b/.test(query)) {
       destination = "/property-maintenance";
 
