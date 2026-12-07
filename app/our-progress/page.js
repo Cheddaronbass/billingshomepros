@@ -9,6 +9,13 @@ const groups = [
   {
     title: "What we've improved",
     items: [
+      "December 7, 2026 — After you submit a quote request, a confirmation page explains that Billings Home Pros will review it and follow up using the contact details you provided.",
+      "December 7, 2026 — You can now find local furnace repair directly from Heating & Cooling, the furnace troubleshooting guide, and the winter checklist.",
+      "December 6, 2026 — Added a House Cleaning filter under Property Maintenance so you can go straight to local cleaning services.",
+      "December 5, 2026 — Homepage searches for snow removal and driveway plowing now open the snow-removal listings.",
+      "December 3, 2026 — Claimed businesses now show one Claimed badge on their profile and category card. BHP Spotlight cards link directly to the featured business’s profile.",
+      "December 1, 2026 — Added a Cabinet Installation directory that homeowners can reach through the homepage search.",
+      "November 19, 2026 — The roof replacement, furnace replacement, and bathroom remodeling cost guides now open a quote form with the relevant trade already selected.",
       "November 12, 2026 — Updated our homepage branding with the mountain-and-roof BHP logo to match our Facebook cover.",
       "November 12, 2026 — Enriched four unclaimed listings (Houser Plumbing, G&T Plumbing & Mechanical, Homewerx Services, and The Patch Guys) with specific services and service areas from the businesses’ own websites. Clarified G&T’s published night/weekend emergency availability. Licensing status, ratings, reviews, and customer outcomes were not added or implied.",
       "October 27, 2026 — Expanded direct outreach to Billings community organizations, neighborhood groups and homeowners' associations, asking permission to share useful homeowner resources. Emails sent do not mean the organizations have endorsed or shared the site.",
@@ -21,7 +28,7 @@ const groups = [
   {
     title: "What we're monitoring",
     items: [
-      "Search Console indexing, ranking and click performance; the site is still new and meaningful organic search traffic remains limited.",
+      "Which local searches bring homeowners to the directory and which pages they find in search results.",
       "Homeowner traffic sources and the usefulness of local service listings.",
       "Community outreach replies and opportunities to share homeowner resources with permission.",
     ],
@@ -45,7 +52,7 @@ export default function OurProgressPage() {
           <p style={{ color: "#527080", fontWeight: 700, fontSize: 15, letterSpacing: 1, textTransform: "uppercase", marginBottom: 8 }}>Weekly Progress &amp; Transparency Report</p>
           <h1 style={{ fontSize: "clamp(30px, 6vw, 44px)", lineHeight: 1.12, margin: "0 0 12px" }}>Our Progress &amp; Partnership Promise</h1>
           <p style={{ fontSize: "clamp(18px, 3vw, 21px)", lineHeight: 1.45, margin: 0 }}>Our promise is to report what we actually improve, distinguish completed work from plans, and never guarantee rankings or leads. We review search performance weekly and keep looking for practical ways to help more homeowners discover local professionals.</p>
-          <p style={{ fontSize: 15, color: "#526575", margin: "12px 0 0" }}>Last published: November 12, 2026 · Reviewed weekly</p>
+          <p style={{ fontSize: 15, color: "#526575", margin: "12px 0 0" }}>Last published: December 7, 2026</p>
         </header>
         <div style={{ display: "grid", gap: 14 }}>
           {groups.map((group) => (
