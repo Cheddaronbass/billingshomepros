@@ -1,13 +1,14 @@
 "use client";
 
 import { Suspense, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import TurnstileField from "../components/TurnstileField";
 import { formatUSPhoneNumber } from "../lib/formatUSPhoneNumber";
 
 const turnstileEnabled = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
-import { useSearchParams } from "next/navigation";
 
 function QuoteForm() {
+  const router = useRouter();
   const searchParams = useSearchParams();
 
   const projectTypes = new Map([
@@ -70,31 +71,19 @@ function QuoteForm() {
 
       const result = await response.json();
 
-      if (!response.ok) {
+      if (!response.ok || result.success !== true) {
         setStatus("error");
         setMessage(result.error || "Unable to submit your request.");
         return;
       }
 
-      setStatus("success");
-            if (typeof window.gtag === "function") {
+      router.replace("/quote/thank-you");
+      if (typeof window.gtag === "function") {
         window.gtag("event", "quote_request_submitted", {
           business_id: businessId || "",
           business_name: businessName,
         });
       }
-      // BHP handles all quote leads directly; contractor forwarding is not automatic.
-      setMessage(
-        `Request received by Billings Home Pros for ${businessName}. We'll review your request and follow up with you.`
-      );
-
-      setFormData({
-        customer_name: "",
-        customer_email: "",
-        customer_phone: "",
-        project_type: initialProjectType,
-        project_details: "",
-      });
     } catch {
       setStatus("error");
       setMessage("Something went wrong. Please try again.");
@@ -200,13 +189,7 @@ function QuoteForm() {
           </button>
 
           {message && (
-            <div
-              className={
-                status === "success"
-                  ? "quoteMessage success"
-                  : "quoteMessage error"
-              }
-            >
+            <div className="quoteMessage error" role="alert">
               {message}
             </div>
           )}
