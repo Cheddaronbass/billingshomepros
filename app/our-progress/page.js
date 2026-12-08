@@ -9,6 +9,7 @@ const groups = [
   {
     title: "What we've improved",
     items: [
+      "December 7, 2026 — Updated the Absolute Fence listing in Fencing with the contractor’s confirmed service area, more fence options and the company logo. The listing now shows the Claimed badge.",
       "December 7, 2026 — After you submit a quote request, a confirmation page explains that Billings Home Pros will review it and follow up using the contact details you provided.",
       "December 7, 2026 — You can now find local furnace repair directly from Heating & Cooling, the furnace troubleshooting guide, and the winter checklist.",
       "December 6, 2026 — Added a House Cleaning filter under Property Maintenance so you can go straight to local cleaning services.",
