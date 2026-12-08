@@ -2527,3 +2527,33 @@ footer small {
     font-size: .92rem;
   }
 }
+
+/* Keep the original artwork readable on directory cards without enlarging
+   fallback initials, website icons, or logos on the individual profiles. */
+.categoryDirectoryPage .contractorIdentity,
+.categoryDirectoryPage .contractorIdentity > a {
+  min-width: 0;
+  max-width: 100%;
+}
+.categoryDirectoryPage .contractorIdentity {
+  flex-wrap: wrap;
+}
+.categoryDirectoryPage .contractorIdentityText {
+  overflow-wrap: anywhere;
+}
+.categoryDirectoryPage .contractorCard .businessLogo:has(> img):not([aria-label$=" website icon"]) {
+  --directory-logo-width: 120px;
+  flex: 0 0 var(--directory-logo-width);
+  width: var(--directory-logo-width);
+  height: 84px;
+  background: #fff;
+}
+.categoryDirectoryPage .contractorCard .businessLogo:has(> img):not([aria-label$=" website icon"]) > img {
+  padding: 3px;
+}
+@media (max-width: 600px) {
+  .categoryDirectoryPage .contractorCard .businessLogo:has(> img):not([aria-label$=" website icon"]) {
+    --directory-logo-width: clamp(92px, 28vw, 112px);
+    height: 76px;
+  }
+}
