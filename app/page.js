@@ -317,7 +317,7 @@ export default function Home() {
           <div className="feature">
             <strong style={{ display: "flex", alignItems: "center", justifyContent: "flex-start", textAlign: "left", gap: 10 }}><span aria-hidden="true" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", color: "#9199a3", fontSize: 32, fontWeight: 700, lineHeight: 1, flexShrink: 0 }}>✓</span><span>What the Checkmark Means</span></strong>
             <p>
-              The business has contacted Billings Home Pros directly. We monitor customer feedback for concerns about workmanship. Ask the business directly about licensing, insurance and current availability.
+              The business has contacted Billings Home Pros directly. We monitor customer feedback for concerns about workmanship.
             </p>
           </div>
 
