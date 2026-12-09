@@ -155,6 +155,9 @@ export default function Home() {
           .skylineHero .heroText { font-size: clamp(18px, 1.45vw, 23px); line-height: 1.4; margin-bottom: 18px; }
           .skylineHero .searchBox { max-width: 800px; }
           .skylineHero .searchHint { margin-top: 8px; }
+          .heroListingActions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+          .heroListingActions a { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 12px 22px; background: #00c4fd; color: #071521; border-radius: 9px; font-weight: 800; text-decoration: none; font-size: 16px; }
+          .heroListingActions .featuredListingLink { background: #18212b; color: #ffdc87; border: 1px solid #ffdc87; }
           .skylineHero .heroListing { margin-top: 12px; text-align: center; }
           @media (max-width: 1100px) and (min-width: 761px) {
             .skylineHero.hero { min-height: 864px; }
@@ -184,7 +187,10 @@ export default function Home() {
           <div className="heroSearchDock">
           <HomeSearch />
           <div className="heroListing">
-            <a href="/get-listed" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 46, padding: "12px 22px", background: "#00c4fd", color: "#071521", borderRadius: 9, fontWeight: 800, textDecoration: "none", fontSize: 16 }}>Get Your Free Listing →</a>
+            <div className="heroListingActions">
+              <a href="/get-listed">Get Your Free Listing →</a>
+              <a className="featuredListingLink" href="/get-listed#featured-listing">Upgrade to Featured</a>
+            </div>
             <p style={{ color: "#e0edf5", fontSize: 14, lineHeight: 1.5, margin: "9px 0 0" }}>For local home-service businesses. No website required.</p>
           </div>
           </div>
