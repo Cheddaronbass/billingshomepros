@@ -377,7 +377,7 @@ export default function GetListedPage() {
             )}
           </form>
 
-          <div className="featuredUpgrade">
+          <div id="featured-listing" className="featuredUpgrade" style={{ scrollMarginTop: "6rem" }}>
             <div className="eyebrow">
               STAND OUT TO LOCAL HOMEOWNERS
             </div>
