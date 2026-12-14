@@ -1,5 +1,5 @@
 {
-  "crons": [],
+  "crons": [{ "path": "/api/cron/indexnow", "schedule": "17 19 * * *" }],
   "redirects": [{
     "source": "/:path*",
     "has": [{ "type": "host", "value": "www.billingshomepros.com" }],
