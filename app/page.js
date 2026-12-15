@@ -158,7 +158,7 @@ export default function Home() {
           .heroListingActions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
           .heroListingActions a { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 12px 22px; background: #00c4fd; color: #071521; border-radius: 9px; font-weight: 800; text-decoration: none; font-size: 16px; }
           .heroListingActions .featuredListingLink { background: #18212b; color: #ffdc87; border: 1px solid #ffdc87; }
-          .skylineHero .heroListing { margin-top: 28px; text-align: center; }
+          .skylineHero .heroListing { margin-top: 36px; text-align: center; }
           @media (max-width: 1100px) and (min-width: 761px) {
             .skylineHero.hero { min-height: 864px; }
           }
