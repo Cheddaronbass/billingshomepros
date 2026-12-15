@@ -307,32 +307,41 @@ export default function Home() {
         </div>
 
         <style>{`
-          #why .feature { text-align: center; }
-          #why .feature > strong { display: flex; align-items: center; justify-content: center; min-height: 2.4em; line-height: 1.2; }
-          @media (max-width: 760px) { #why .feature > strong { min-height: 0; } }
+          #why .featureGrid { gap: 20px; }
+          #why .feature {
+            text-align: center;
+            background: #f8fafc;
+            border: 1px solid #e3ebf1;
+            border-radius: 16px;
+            padding: 28px 20px;
+            box-shadow: 0 5px 16px rgba(21,40,59,.06);
+          }
+          #why .feature svg { display: block; margin: 0 auto 16px; color: #009de0; }
+          #why .feature strong { display: block; font-size: 1.2rem; line-height: 1.3; }
+          #why .feature p { margin: 10px auto 0; color: #485966; line-height: 1.55; max-width: 36ch; }
+          @media (max-width: 900px) { #why .featureGrid { grid-template-columns: 1fr; } }
         `}</style>
         <div className="featureGrid">
-          <div className="feature" style={{ textAlign: "center" }}>
-            <strong>Local Focus</strong>
-            <p>
-              Find professionals serving Billings, Laurel and nearby Yellowstone
-              County communities. Check service areas and contact details to find local help for your next home project.
-            </p>
-          </div>
-
           <div className="feature">
-            <strong style={{ display: "flex", alignItems: "center", justifyContent: "flex-start", textAlign: "left", gap: 10 }}><span aria-hidden="true" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", color: "#9199a3", fontSize: 32, fontWeight: 700, lineHeight: 1, flexShrink: 0 }}>✓</span><span>What the Checkmark Means</span></strong>
-            <p>
-              The business has contacted Billings Home Pros directly. We monitor customer feedback for concerns about workmanship.
-            </p>
+            <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z" />
+            </svg>
+            <strong>Local Focus</strong>
+            <p>Find pros serving Billings, Laurel and nearby Yellowstone County communities. Check who covers your neighborhood.</p>
           </div>
-
-          <div className="feature" style={{ textAlign: "center" }}>
+          <div className="feature">
+            <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Z M7.5 12l3 3 6-6" />
+            </svg>
+            <strong>The Checkmark</strong>
+            <p>The business contacted Billings Home Pros directly. We monitor customer feedback for workmanship concerns.</p>
+          </div>
+          <div className="feature">
+            <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M2 4h8v16H2Z M14 4h8v16h-8Z M5 9h2m-2 4h2m10-4h2m-2 4h2" />
+            </svg>
             <strong>Easy to Compare</strong>
-            <p>
-              Browse by the work you need and compare services and business
-              details in one place. Contact professionals directly to ask about estimates, availability and your project.
-            </p>
+            <p>Compare services in one place, then contact pros directly for estimates and availability.</p>
           </div>
         </div>
       </section>
