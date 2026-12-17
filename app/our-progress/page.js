@@ -9,6 +9,8 @@ const groups = [
   {
     title: "What we've improved",
     items: [
+      "December 17, 2026 — Reviewed logos across 166 contractor listings and prepared 104 updated images. We added darker backgrounds where light lettering was hard to read.",
+      "December 17, 2026 — Contractor profiles now show larger logos and put contact buttons above service details, with the free listing invitation below.",
       "December 7, 2026 — Made contractor logos larger in the directory on phones and computers, without cropping the original artwork.",
       "December 7, 2026 — Updated the Absolute Fence listing in Fencing with the contractor’s confirmed service area, more fence options and the company logo. The listing now shows the Claimed badge.",
       "December 7, 2026 — After you submit a quote request, a confirmation page explains that Billings Home Pros will review it and follow up using the contact details you provided.",
