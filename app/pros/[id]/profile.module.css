@@ -1,0 +1,102 @@
+.hero {
+  background: radial-gradient(ellipse at 50% 0%, #183955, #101b27 80%);
+  color: white;
+  text-align: center;
+  padding: 34px 5% 38px;
+  overflow-wrap: anywhere;
+}
+.hero :global(.businessLogo) {
+  width: fit-content;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 20px;
+  padding: 10px;
+  background: white;
+  border: 0;
+  border-radius: 18px;
+  box-shadow: 0 6px 22px #0003;
+}
+.hero :global(.businessLogo) img {
+  width: auto;
+  height: auto;
+  max-width: min(260px, 76vw);
+  max-height: 174px;
+  padding: 0;
+  object-fit: contain;
+}
+.hero :global(.businessLogo)[aria-label$=" website icon"] img {
+  max-width: 84px;
+  max-height: 84px;
+}
+.hero :global(.businessLogoFallback) {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  font: 800 2rem Arial, sans-serif;
+  color: #103352;
+}
+.hero h1 {
+  margin: 0 auto 10px;
+  max-width: 960px;
+  font: 800 clamp(2rem, 4.6vw, 3.6rem)/1.08 Arial, sans-serif;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  color: white;
+}
+.hero p {
+  max-width: 760px;
+  margin: auto;
+  color: #c9deed;
+  font-size: 1.08rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.badges, .hero .actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.badges:not(:empty) { margin-top: 12px; }
+.hero .actions { margin: 24px auto 0; }
+.hero .actions a {
+  flex: 0 1 auto;
+  width: auto;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 12px 21px;
+  font-size: 1rem;
+  background: white;
+  color: #0c2032;
+  border: 1px solid white;
+}
+.hero .actions a:hover { background: #ddf4ff; }
+.hero .actions :global(.quoteButton) { background: #25b9ff; border-color: #25b9ff; }
+.hero .actions :global(.quoteButton):hover { background: #72d5ff; }
+.hero .actions a:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+.details {
+  background: white;
+  color: #19344a;
+  padding: 32px max(6%, (100% - 920px) / 2) 44px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.description { margin: auto; max-width: 760px; line-height: 1.65; font-size: 1.1rem; }
+.details .tags { justify-content: center; margin: 18px auto 24px; }
+.details .tags span { max-width: 100%; white-space: normal; }
+.browse { color: #006c9e; font-weight: 700; }
+.browse:hover { text-decoration: underline; }
+.details aside { text-align: left; }
+.note { margin: 24px auto 0; color: #526577; line-height: 1.5; font-size: .9rem; }
+@media (max-width: 640px) {
+  .hero { padding: 24px 5% 28px; }
+  .hero :global(.businessLogo) { margin-bottom: 16px; padding: 8px; border-radius: 14px; }
+  .hero :global(.businessLogo) img { max-width: min(204px, 76vw); max-height: 116px; }
+  .hero h1 { font-size: clamp(1.75rem, 7.6vw, 2.2rem); }
+  .hero p, .description { font-size: 1rem; }
+  .hero .actions { margin-top: 18px; max-width: 370px; gap: 8px; }
+  .hero .actions a { width: 100%; min-height: 46px; padding: 10px; }
+  .details { padding-block: 24px 32px; }
+}
