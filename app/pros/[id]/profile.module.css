@@ -24,6 +24,11 @@
   padding: 0;
   object-fit: contain;
 }
+/* A viewBox-only SVG needs a definite width inside the fit-content logo. */
+.hero :global(.businessLogo) img:is([src$=".svg" i], [src*=".svg?" i], [src*=".svg#" i]) {
+  width: 260px;
+  flex-shrink: 0;
+}
 .hero :global(.businessLogo)[aria-label$=" website icon"] img {
   max-width: 84px;
   max-height: 84px;
