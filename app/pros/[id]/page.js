@@ -1,3 +1,4 @@
+import styles from "./profile.module.css";
 import { createClient } from "@supabase/supabase-js";
 import { cache } from "react";
 import { businessProfilePath } from "../../lib/businessProfile";
@@ -111,50 +112,37 @@ export default async function BusinessProfile({ params }) {
         <a className="textBrand" href="/"><span className="brandMain">Billings Home Pros</span><span className="brandSub">LOCAL HOME SERVICES • BILLINGS, MT</span></a>
         <nav><a href="/">Home</a><a href="/#services">Services</a><a href="/#pros">For Contractors</a><a href="/get-listed" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", padding: "11px 17px", borderRadius: 10, background: "#24baff", color: "#071521", fontWeight: 800, textDecoration: "none" }}>List Your Business</a></nav>
       </header>
-      <section className="categoryHero">
-        <div className="categoryHeroInner">
-          <div className="eyebrow">LOCAL CONTRACTOR PROFILE</div>
-          <h1>{business.name}</h1>
-          <p>{categoryLabel} • {business.service_area || "Billings, Montana"}</p>
+      <section className={styles.hero} aria-labelledby="contractor-name">
+        <ContractorLogo key={business.id} name={business.name} logoUrl={business.logo_url} logoVerified={business.logo_verified} website={business.website} />
+        <h1 id="contractor-name">{business.name}</h1>
+        <p>{categoryLabel} • {business.service_area || "Billings, Montana"}</p>
+        <div className={styles.badges}>
+          {business.featured && <span className="featuredBadge">Featured</span>}
+          {business.claimed && <span className="claimedBadge">✓ Claimed</span>}
+          <ContactStatus business={business} />
+        </div>
+        <div className={`contractorActions ${styles.actions}`}>
+          {business.phone && <TrackedLink className="actionButton callButton" href={`tel:${business.phone}`} eventName="contractor_call_click" businessId={business.id} businessName={business.name} category={business.category}>Call {business.phone}</TrackedLink>}
+          {business.website && <TrackedLink className="actionButton websiteButton" href={business.website} eventName="contractor_website_click" businessId={business.id} businessName={business.name} category={business.category} target="_blank" rel="noopener noreferrer">Visit Website</TrackedLink>}
+          <TrackedLink className="actionButton quoteButton" href={`/quote?businessId=${business.id}&businessName=${encodeURIComponent(business.name)}`} eventName="contractor_quote_click" businessId={business.id} businessName={business.name} category={business.category}>Request a Quote</TrackedLink>
         </div>
       </section>
-      <section className="categoryContent" style={{ minHeight: "45vh" }}>
-        <div style={{ maxWidth: 920, marginInline: "auto" }}>
-        <p><a href={`/${business.category}`} style={{ color: "#25b9ff" }}>← Browse {categoryLabel} businesses</a></p>
+      <div className={styles.details}>
+        <section aria-label="Contractor services">
+          {business.description && <p className={styles.description}>{business.description}</p>}
+          <div className={`serviceTags ${styles.tags}`}>
+            <span>{categoryLabel}</span>
+            {business.services?.map((service) => <span key={service}>{service}</span>)}
+            {business.emergency_service && <span>Emergency Service</span>}
+          </div>
+        </section>
+        <a className={styles.browse} href={`/${business.category}`}>← Browse {categoryLabel} businesses</a>
         <aside style={{ maxWidth: 920, marginTop: 22, padding: "22px 24px", borderRadius: 16, border: "1px solid rgba(37,185,255,.45)", background: "linear-gradient(110deg, #102638, #0b1722)", color: "#fff", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 18 }}>
           <div><strong style={{ display: "block", fontSize: "1.16rem" }}>Own a home-service business in Billings?</strong><span style={{ display: "block", marginTop: 5, color: "#d3e5ee" }}>Add your business to Billings Home Pros. Basic listings are free.</span></div>
           <a href="/get-listed" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", padding: "13px 20px", borderRadius: 10, background: "#25b9ff", color: "#06131d", fontWeight: 800, textDecoration: "none", minHeight: 46 }}>List Your Business →</a>
         </aside>
-        <article className="contractorCard" style={{ maxWidth: 920, marginTop: 24 }}>
-          <div className="contractorMain">
-            <div className="contractorIdentity">
-              <ContractorLogo name={business.name} logoUrl={business.logo_url} logoVerified={business.logo_verified} website={business.website} />
-              <div className="contractorIdentityText">
-                <div className="businessNameRow">
-                  <h2>{business.name}</h2>
-                  {business.featured && <span className="featuredBadge">Featured</span>}
-                  {business.claimed && <span className="claimedBadge">✓ Claimed</span>}
-                  <ContactStatus business={business} />
-                </div>
-                <p className="contractorLocation">{business.service_area || "Billings, Montana"}</p>
-              </div>
-            </div>
-            {business.description && <p className="contractorDescription" style={{ marginTop: 24 }}>{business.description}</p>}
-            <div className="serviceTags" style={{ marginTop: 20 }}>
-              <span>{categoryLabel}</span>
-              {business.services?.map((service) => <span key={service}>{service}</span>)}
-              {business.emergency_service && <span>Emergency Service</span>}
-            </div>
-            <div className="contractorActions" style={{ marginTop: 24 }}>
-              {business.phone && <TrackedLink className="actionButton callButton" href={`tel:${business.phone}`} eventName="contractor_call_click" businessId={business.id} businessName={business.name} category={business.category}>Call {business.phone}</TrackedLink>}
-              {business.website && <TrackedLink className="actionButton websiteButton" href={business.website} eventName="contractor_website_click" businessId={business.id} businessName={business.name} category={business.category} target="_blank" rel="noopener noreferrer">Visit Website</TrackedLink>}
-              <TrackedLink className="actionButton quoteButton" href={`/quote?businessId=${business.id}&businessName=${encodeURIComponent(business.name)}`} eventName="contractor_quote_click" businessId={business.id} businessName={business.name} category={business.category}>Request a Quote</TrackedLink>
-            </div>
-          </div>
-        </article>
-        <p style={{ marginTop: 24, maxWidth: 800 }}>Business information is provided for directory reference. Confirm services, availability, and qualifications directly with the contractor.</p>
-        </div>
-      </section>
+        <p className={styles.note}>Business information is provided for directory reference. Confirm services, availability, and qualifications directly with the contractor.</p>
+      </div>
       <footer><strong>Billings Home Pros</strong><p>Connecting Billings-area homeowners with local home-service professionals.</p><small>© 2026 BillingsHomePros.com</small></footer>
     </main>
   );
