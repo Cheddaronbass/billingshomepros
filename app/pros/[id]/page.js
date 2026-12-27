@@ -113,11 +113,22 @@ export default async function BusinessProfile({ params }) {
         <nav><a href="/">Home</a><a href="/#services">Services</a><a href="/#pros">For Contractors</a><a href="/get-listed" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", padding: "11px 17px", borderRadius: 10, background: "#24baff", color: "#071521", fontWeight: 800, textDecoration: "none" }}>List Your Business</a></nav>
       </header>
       <section className={styles.hero} aria-labelledby="contractor-name">
+        {business.featured && (
+          <div style={{
+            display: "flex", alignItems: "center", justifyContent: "center",
+            margin: "0 auto 22px", maxWidth: 880, gap: "clamp(8px, 2vw, 24px)",
+            color: "#ffda8c", font: "800 clamp(1.45rem, 4.8vw, 2.75rem)/1.12 Arial, sans-serif",
+            letterSpacing: "0.015em", textWrap: "balance"
+          }}>
+            <span aria-hidden="true" style={{flex: 1, height: 2, background: "linear-gradient(to right, transparent, #edc57c)"}} />
+            Featured Contractor
+            <span aria-hidden="true" style={{flex: 1, height: 2, background: "linear-gradient(to left, transparent, #edc57c)"}} />
+          </div>
+        )}
         <ContractorLogo key={business.id} name={business.name} logoUrl={business.logo_url} logoVerified={business.logo_verified} website={business.website} />
         <h1 id="contractor-name">{business.name}</h1>
         <p>{categoryLabel} • {business.service_area || "Billings, Montana"}</p>
         <div className={styles.badges}>
-          {business.featured && <span className="featuredBadge">Featured</span>}
           {business.claimed && <span className="claimedBadge">✓ Claimed</span>}
           <ContactStatus business={business} />
         </div>
