@@ -153,12 +153,10 @@ export default function Home() {
           .skylineHero.hero { min-height: max(768px, 53.32vw); padding: 30px 5% 30px; background: #426583; }
           .skylineHero .skylinePhoto { height: 125%; object-position: center top; }
           .skylineHero .heroCopy { max-width: 1100px; }
-          @media (min-width: 761px) {
-            .skylineHero .heroBrandCopy { transform: translateY(90px); }
-          }
+
           .skylineHeroLogo { display: block; width: 320px; height: auto; margin: 0 auto 18px; filter: drop-shadow(0 2px 5px #16365055); }
           .skylineHero .eyebrow { margin-bottom: 14px; font-size: 18px; }
-          .skylineHero .heroSearchDock { margin-top: clamp(130px, 11.5vw, 195px); }
+
           .skylineHero h1 { font-size: clamp(38px, 3.15vw, 54px); margin-bottom: 10px; }
           .skylineHero .heroText { font-size: clamp(18px, 1.45vw, 23px); line-height: 1.4; margin-bottom: 18px; }
           .skylineHero .searchBox { max-width: 800px; }
@@ -178,13 +176,25 @@ export default function Home() {
             .skylineHero h1 { font-size: clamp(32px, 8.2vw, 44px); line-height: 1.1; }
             .skylineHero .eyebrow { font-size: 10px; letter-spacing: .14em; }
             .skylineHero .heroText { font-size: 18px; }
-            .skylineHero .heroSearchDock { margin-top: 48px; }
+
             .skylineHero .skylinePhoto { bottom: -128px; }
             .skylineHero .heroListing p { text-shadow: 0 1px 5px #102a46; }
             .skylineHero .searchHint { font-size: 13px; }
           }
-        `}</style>
+        
+          .skylineHero.hero { min-height:0; }
+          .skylineHero .heroCopy { width:100%; min-width:0; }
+          .skylineHero .heroSearchDock { position:relative; z-index:5; margin:0 auto clamp(24px,3vw,48px); }
+          .bhpShortcuts { background:#091b2b; border-top:2px solid #24cafa; }
+          .bhpShortcuts > div { display:flex; max-width:1520px; margin:auto; overflow-x:auto; padding:10px; scrollbar-color:#347795 #091b2b; scroll-snap-type:x proximity; }
+          .bhpShortcuts a { flex:1 0 96px; display:flex; flex-direction:column; align-items:center; gap:8px; padding:10px 0; color:#eef8ff; line-height:1.2; font-family:inherit; font-weight:700; font-size:13px; text-decoration:none; border-radius:10px; scroll-snap-align:start; }
+          .bhpShortcuts a[href*="windows"] { flex-basis:120px; }
+          .bhpShortcuts svg { width:28px; height:28px; color:#41d5ff; }
+          .bhpShortcuts a:is(:hover,:focus-visible) { background:#15354b; outline:2px solid #41d5ff; outline-offset:-2px; }
+          .bhpShortcuts a:is(:hover,:focus-visible) svg { color:#ffdc87; }
+`}</style>
         <div className="heroCopy">
+          <div className="heroSearchDock"><HomeSearch /></div>
           <div className="heroBrandCopy">
           <MountainLogo className="skylineHeroLogo" />
 
@@ -192,8 +202,6 @@ export default function Home() {
           <h1>Local pros. Right here in Billings.</h1>
           <p className="heroText">Find local help for your home, from repairs to renovations.</p>
           </div>
-          <div className="heroSearchDock">
-          <HomeSearch />
           <a className="spotlightJump" href="#home-spotlight">Featured Contractors <span aria-hidden="true">↓</span></a>
           <div className="heroListing">
             <div className="heroListingActions">
@@ -202,9 +210,18 @@ export default function Home() {
             </div>
             <p style={{ color: "#e0edf5", fontSize: 14, lineHeight: 1.5, margin: "9px 0 0" }}>For local home-service businesses. No website required.</p>
           </div>
-          </div>
         </div>
       </section>
+      <nav className="bhpShortcuts" aria-label="Service shortcuts">
+        <div>
+          {services.map(service => (
+            <a key={service.href} href={service.href} aria-label={service.name}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill={service.theme === "handyman" || service.theme === "remodeling" ? "currentColor" : "none"} stroke={service.theme === "handyman" || service.theme === "remodeling" ? "none" : "currentColor"} strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">{service.theme === "painting" && <rect x="3" y="2" width="16" height="5" fill="currentColor" stroke="none" />}<path d={service.iconPath} /></svg>
+              <span>{{ hvac: "HVAC", remodeling: "Remodeling", "property-maintenance": "Maintenance", "windows-doors": "Windows & Doors" }[service.theme] || service.name}</span>
+            </a>
+          ))}
+        </div>
+      </nav>
 
       <section className="servicesSection" id="services">
         <div className="sectionHeading">
