@@ -10,8 +10,16 @@ export default async function HomeSpotlights() {
   if (!data?.length) return null;
 
   return (
-    <section aria-label="BHP Spotlight" className={styles.grid}>
-      {data.map(business => <SpotlightCard key={business.id} business={business} />)}
+    <section aria-labelledby="home-spotlight" className={styles.grid}>
+      <h2 id="home-spotlight" style={{
+        gridColumn: "1 / -1", margin: 0, paddingLeft: "0.65rem",
+        borderLeft: "5px solid #d49c39", color: "#071c28",
+        fontSize: "clamp(1.6rem, 3vw, 2.25rem)", fontWeight: 800,
+        lineHeight: 1.15, letterSpacing: "-0.025em", textAlign: "left"
+      }}>
+        BHP Spotlight
+      </h2>
+      {data.map(business => <SpotlightCard sectionHeading key={business.id} business={business} />)}
     </section>
   );
 }
