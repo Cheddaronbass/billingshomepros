@@ -12,12 +12,15 @@ export default async function HomeSpotlights() {
   return (
     <section aria-labelledby="home-spotlight" className={styles.grid}>
       <h2 id="home-spotlight" style={{
-        gridColumn: "1 / -1", margin: 0, paddingLeft: "0.65rem",
-        borderLeft: "5px solid #d49c39", color: "#071c28",
-        fontSize: "clamp(1.6rem, 3vw, 2.25rem)", fontWeight: 800,
-        lineHeight: 1.15, letterSpacing: "-0.025em", textAlign: "left"
+        gridColumn: "1 / -1", margin: 0, color: "#071c28",
+        display: "flex", justifyContent: "center", alignItems: "center", gap: "0.65rem",
+        fontSize: "clamp(1.35rem, 2.4vw, 1.95rem)", fontWeight: 800,
+        lineHeight: 1.2, letterSpacing: "-0.02em", textAlign: "center",
+        scrollMarginTop: "6rem"
       }}>
+        <span aria-hidden="true" style={{width:"min(12vw, 90px)",height:2,background:"linear-gradient(to right, transparent, #cd9232)"}} />
         BHP Spotlight
+        <span aria-hidden="true" style={{width:"min(12vw, 90px)",height:2,background:"linear-gradient(to left, transparent, #cd9232)"}} />
       </h2>
       {data.map(business => <SpotlightCard sectionHeading key={business.id} business={business} />)}
     </section>
