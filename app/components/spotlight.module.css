@@ -78,3 +78,18 @@ a.card {
 .panel .links a:last-child {background:#edc57c}
 .panel .links a:hover {filter:brightness(1.12)}
 .panel a:focus-visible {outline:3px solid white;outline-offset:3px}
+
+.grid[aria-labelledby="home-spotlight"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 64rem) {
+  .grid[aria-labelledby="home-spotlight"] > .panel {
+    grid-template-columns: minmax(0, 1fr) 48%;
+    align-items: center;
+    gap: 2rem;
+    padding: clamp(20px, 2.5vw, 36px);
+  }
+  .grid[aria-labelledby="home-spotlight"] .links a {
+    min-height: 52px;
+  }
+}
