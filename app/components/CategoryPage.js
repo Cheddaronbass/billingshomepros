@@ -269,11 +269,11 @@ export default async function CategoryPage({
                 key={business.id}
               >
                 <div className="contractorMain">
-                  {business.featured && <SpotlightCard business={business} />}
+                  {business.featured && <div style={{ marginBottom: 16 }}><SpotlightCard business={business} category={category} /></div>}
                   <div className="contractorTop">
                     <div className="contractorIdentity">
                       <a href={businessProfilePath(business)} aria-label={`View ${business.name} contractor profile`} style={{ display: "flex", alignItems: "center", gap: 14, color: "inherit", textDecoration: "none" }}>
-                        <ContractorLogo name={business.name} logoUrl={business.logo_url} logoVerified={business.logo_verified} website={business.website} />
+                        {!business.featured && <ContractorLogo name={business.name} logoUrl={business.logo_url} logoVerified={business.logo_verified} website={business.website} />}
                         <div className="contractorIdentityText">
                           {!business.featured && <div className="businessNameRow"><h2>{business.name}</h2></div>}
                           <p className="contractorLocation">{business.service_area || "Billings, Montana"}</p>
@@ -321,8 +321,8 @@ export default async function CategoryPage({
                       )}
                     </div>
                   )}
-                  <div className="contractorActions">
-                    {business.phone && (
+                  {(!business.featured || business.website) && <div className="contractorActions">
+                    {!business.featured && business.phone && (
                       <TrackedLink
                         className="actionButton callButton"
                         href={`tel:${business.phone}`}
@@ -350,7 +350,7 @@ export default async function CategoryPage({
   </TrackedLink>
 )}
 
-                    <TrackedLink
+                    {!business.featured && <TrackedLink
                       className="actionButton quoteButton"
                       href={`/quote?businessId=${business.id}&businessName=${encodeURIComponent(
                         business.name
@@ -361,8 +361,8 @@ export default async function CategoryPage({
                       category={category}
                     >
                       Request a Quote
-                    </TrackedLink>
-                  </div>
+                    </TrackedLink>}
+                  </div>}
                 </div>
               </article>
             ))
