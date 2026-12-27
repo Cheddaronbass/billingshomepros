@@ -18,6 +18,14 @@ const services = [
     theme: "plumbing",
   },
   {
+    name: "Handyman",
+    image: "/services/handyman.webp",
+    description: "Home repairs, drywall, maintenance & installations",
+    href: "/handyman",
+    iconPath: "M2 19.63L13.43 8.2L12.72 7.5L14.14 6.07L12 3.89C13.2 2.7 15.09 2.7 16.27 3.89L19.87 7.5L18.45 8.91H21.29L22 9.62L18.45 13.21L17.74 12.5V9.62L16.27 11.04L15.56 10.33L4.13 21.76L2 19.63Z",
+    theme: "handyman",
+  },
+  {
     name: "Heating & Cooling",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/AirConditioner.jpg/960px-AirConditioner.jpg",
     description: "Furnaces, air conditioning, maintenance & repair",
@@ -104,14 +112,6 @@ const services = [
     href: "/flooring",
     iconPath: "M3 4h18v16H3z M3 10h18 M3 16h18 M9 4v6 M15 10v6 M10 16v4",
     theme: "flooring",
-  },
-  {
-    name: "Handyman",
-    image: "/services/handyman.webp",
-    description: "Home repairs, drywall, maintenance & installations",
-    href: "/handyman",
-    iconPath: "M2 19.63L13.43 8.2L12.72 7.5L14.14 6.07L12 3.89C13.2 2.7 15.09 2.7 16.27 3.89L19.87 7.5L18.45 8.91H21.29L22 9.62L18.45 13.21L17.74 12.5V9.62L16.27 11.04L15.56 10.33L4.13 21.76L2 19.63Z",
-    theme: "handyman",
   },
 ];
 
