@@ -42,3 +42,39 @@ a.card {
 .star::before, .star::after { content: ""; position: absolute; }
 .star::before { inset: 8%; border: 1px solid #edc57c88; border-radius: 50%; }
 .star::after { inset: 13%; background: linear-gradient(90deg, #e5ae51, #fff1c6, #ebbd6d); clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%); }
+
+.panel {
+  display:grid;
+  min-width:0;
+  gap:14px;
+  padding:clamp(12px,2vw,20px);
+  background:radial-gradient(ellipse at 90% 0%,#106679,#0b3443 48%,#071522);
+  border:1px solid #468b9e;
+  border-radius:16px;
+  font-family:Arial,sans-serif;
+}
+.panel .identity {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  min-width:0;
+  text-align:left;
+  text-decoration:none;
+}
+.panel .identity :global(.businessLogo) {
+  width:clamp(60px,12vw,100px) !important;
+  height:clamp(60px,12vw,100px) !important;
+  flex:0 0 clamp(60px,12vw,100px) !important;
+  min-width:0;
+}
+.panel .badge {font-size:.7rem;letter-spacing:.08em;padding:6px 9px}
+.links {display:flex;flex-wrap:wrap;gap:9px}
+.panel .links a {
+  display:flex;align-items:center;justify-content:center;
+  flex:1 1 175px;min-height:44px;padding:0 8px;
+  font-weight:800;color:#071c28;background:#79e5fa;
+  text-decoration:none;border-radius:9px;
+}
+.panel .links a:last-child {background:#edc57c}
+.panel .links a:hover {filter:brightness(1.12)}
+.panel a:focus-visible {outline:3px solid white;outline-offset:3px}
