@@ -108,3 +108,29 @@ a.card {
     min-height: 52px;
   }
 }
+
+/* Only category Spotlight cards carry the inline badge. */
+@media (min-width: 60rem) {
+  .panel:has(.badge) {
+    grid-template-columns: minmax(0, 1fr) 32%;
+    align-items: center;
+    gap: 24px;
+    padding: clamp(20px, 2vw, 30px);
+  }
+  .panel:has(.badge) .identity { gap: 20px; font-size: 1.1rem; }
+  .panel:has(.badge) .identity :global(.businessLogo) {
+    width: 116px !important;
+    height: 116px !important;
+    flex-basis: 116px !important;
+  }
+  .panel:has(.badge) .identity h2 {
+    font-size: clamp(2rem, 3.25vw, 2.625rem) !important;
+  }
+  .panel:has(.badge) .badge { font-size: .8rem; padding: 7px 11px; }
+  .panel:has(.badge) .links { display: grid; gap: 10px; }
+  .panel:has(.badge) .links a {
+    min-height: 52px;
+    font-size: 1.1rem;
+    text-align: center;
+  }
+}
