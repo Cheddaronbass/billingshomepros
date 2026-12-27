@@ -197,8 +197,6 @@ export default function Home() {
         </div>
       </section>
 
-      <HomeSpotlights />
-
       <section className="servicesSection" id="services">
         <div className="sectionHeading">
           <div className="eyebrow builtForBillings">START YOUR SEARCH</div>
@@ -241,6 +239,8 @@ export default function Home() {
   ))}
 </div>
       </section>
+
+      <HomeSpotlights />
 
       <section aria-labelledby="related-services-title" style={{ background: "#0b1117", borderTop: "1px solid #273d50", padding: "30px 7% 38px" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto", textAlign: "center" }}>
