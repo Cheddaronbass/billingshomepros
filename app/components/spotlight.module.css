@@ -122,6 +122,37 @@ a.card {
     gap: 10px;
   }
 }
+.panel .identity > div:has(> .badge) {
+  flex: 1 1 auto;
+  align-self: center;
+  width: 100%;
+  text-align: center;
+}
+.panel .identity .badge {
+  display: flex;
+  justify-content: center;
+  gap: clamp(6px, 1vw, 14px);
+  padding: 0;
+  background: transparent;
+  color: #ffda8c;
+  font-size: clamp(.9rem, 1.55vw, 1.3rem);
+  letter-spacing: .1em;
+  line-height: 1.25;
+}
+.panel .identity .badge::before,
+.panel .identity .badge::after {
+  content: "";
+  flex: 1 1 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #edc57c);
+}
+.panel .identity .badge::after { transform: scaleX(-1); }
+.panel:has(.badge) .identity h2 {
+  font-size: clamp(1.6875rem, 3.75vw, 2.8125rem) !important;
+  text-align: center;
+  text-wrap: balance;
+  letter-spacing: -.025em;
+}
 /* Only category Spotlight cards carry the inline badge. */
 @media (min-width: 60rem) {
   .panel:has(.badge) {
@@ -137,9 +168,8 @@ a.card {
     flex-basis: 160px !important;
   }
   .panel:has(.badge) .identity h2 {
-    font-size: clamp(2rem, 3.25vw, 2.625rem) !important;
+    font-size: clamp(2.5rem, 4.0625vw, 3.28125rem) !important;
   }
-  .panel:has(.badge) .badge { font-size: .8rem; padding: 7px 11px; }
   .panel:has(.badge) .links { display: grid; gap: 10px; }
   .panel:has(.badge) .links a {
     min-height: 52px;
