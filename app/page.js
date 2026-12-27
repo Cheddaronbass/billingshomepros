@@ -150,7 +150,7 @@ export default function Home() {
           }
           .skylineHome .spotlightJump:is(:hover,:focus-visible) { border-color: #ffdc87; color: white; }
           .skylineHero:has(.spotlightJump):has(~ [aria-labelledby="home-spotlight"]) .heroListing { margin-top: 16px; }
-          .skylineHero.hero { min-height: max(768px, 53.32vw); padding: 30px 5% 30px; background: #426583; }
+          .skylineHero.hero { min-height: max(768px, 53.32vw); padding: 18px 5% 30px; background: #426583; }
           .skylineHero .skylinePhoto { height: 125%; object-position: center top; }
           .skylineHero .heroCopy { max-width: 1100px; }
 
@@ -169,7 +169,7 @@ export default function Home() {
             .skylineHero.hero { min-height: 864px; }
           }
           @media (max-width: 760px) {
-            .skylineHero.hero { min-height: 0; padding: 24px 6% 36px; }
+            .skylineHero.hero { min-height: 0; padding: 12px 6% 36px; }
             .skylineHeroLogo { width: 240px; margin-bottom: 18px; }
             .skylineHero .skylinePhoto { inset: auto auto 0 50%; width: auto; max-width: none; height: 640px; transform: translateX(-56%); object-fit: contain; mask-image: linear-gradient(180deg, transparent 0%, #000 24%); }
             .skylineHero::before { background: linear-gradient(180deg, rgba(4,31,58,.25) 0%, rgba(4,31,58,.18) 45%, rgba(4,31,58,0) 76%); }
@@ -184,7 +184,7 @@ export default function Home() {
         
           .skylineHero.hero { min-height:0; }
           .skylineHero .heroCopy { width:100%; min-width:0; }
-          .skylineHero .heroSearchDock { position:relative; z-index:5; margin:0 auto clamp(24px,3vw,48px); }
+          .skylineHero .heroSearchDock { position:relative; z-index:5; margin:clamp(24px,3vw,48px) auto 0; }
           .bhpShortcuts { background:#091b2b; border-top:2px solid #24cafa; }
           .bhpShortcuts > div { display:flex; max-width:1520px; margin:auto; overflow-x:auto; padding:10px; scrollbar-color:#347795 #091b2b; scroll-snap-type:x proximity; }
           .bhpShortcuts a { flex:1 0 96px; display:flex; flex-direction:column; align-items:center; gap:8px; padding:10px 0; color:#eef8ff; line-height:1.2; font-family:inherit; font-weight:700; font-size:13px; text-decoration:none; border-radius:10px; scroll-snap-align:start; }
@@ -194,7 +194,6 @@ export default function Home() {
           .bhpShortcuts a:is(:hover,:focus-visible) svg { color:#ffdc87; }
 `}</style>
         <div className="heroCopy">
-          <div className="heroSearchDock"><HomeSearch /></div>
           <div className="heroBrandCopy">
           <MountainLogo className="skylineHeroLogo" />
 
@@ -202,6 +201,7 @@ export default function Home() {
           <h1>Local pros. Right here in Billings.</h1>
           <p className="heroText">Find local help for your home, from repairs to renovations.</p>
           </div>
+          <div className="heroSearchDock"><HomeSearch /></div>
           <a className="spotlightJump" href="#home-spotlight">Featured Contractors <span aria-hidden="true">↓</span></a>
           <div className="heroListing">
             <div className="heroListingActions">
