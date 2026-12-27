@@ -142,6 +142,14 @@ export default function Home() {
 
         <style>{`
           /* Keep the authentic photograph intact and leave downtown below the controls. */
+          .skylineHome .spotlightJump { display: none; }
+          .skylineHome:has(#home-spotlight) .spotlightJump {
+            display: flex; width: fit-content; margin: 10px auto 0; align-items: center;
+            gap: 7px; padding: 7px 14px; border-radius: 99px; border: 1px solid #edc57caa;
+            color: #ffe1a1; background: #071c28ed; font: 700 14px/1.4 Arial,sans-serif; text-decoration: none;
+          }
+          .skylineHome .spotlightJump:is(:hover,:focus-visible) { border-color: #ffdc87; color: white; }
+          .skylineHero:has(.spotlightJump):has(~ [aria-labelledby="home-spotlight"]) .heroListing { margin-top: 16px; }
           .skylineHero.hero { min-height: max(768px, 53.32vw); padding: 30px 5% 30px; background: #426583; }
           .skylineHero .skylinePhoto { height: 125%; object-position: center top; }
           .skylineHero .heroCopy { max-width: 1100px; }
@@ -186,6 +194,7 @@ export default function Home() {
           </div>
           <div className="heroSearchDock">
           <HomeSearch />
+          <a className="spotlightJump" href="#home-spotlight">Featured Contractors <span aria-hidden="true">↓</span></a>
           <div className="heroListing">
             <div className="heroListingActions">
               <a href="/get-listed">Get Your Free Listing →</a>
