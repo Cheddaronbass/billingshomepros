@@ -81,13 +81,28 @@ a.card {
 
 .grid[aria-labelledby="home-spotlight"] {
   grid-template-columns: minmax(0, 1fr);
+  padding-block: 14px;
+  gap: 10px;
+}
+.grid[aria-labelledby="home-spotlight"] > .panel {
+  padding-block: 10px;
+  gap: 10px;
+}
+.grid[aria-labelledby="home-spotlight"] .identity :global(.businessLogo) {
+  width: clamp(60px, 8vw, 76px) !important;
+  height: clamp(60px, 8vw, 76px) !important;
+  flex-basis: clamp(60px, 8vw, 76px) !important;
+}
+.grid[aria-labelledby="home-spotlight"] .links a {
+  flex-basis: 126px;
+  text-align: center;
 }
 @media (min-width: 64rem) {
   .grid[aria-labelledby="home-spotlight"] > .panel {
     grid-template-columns: minmax(0, 1fr) 48%;
     align-items: center;
     gap: 2rem;
-    padding: clamp(20px, 2.5vw, 36px);
+    padding: 12px clamp(20px, 2.5vw, 36px);
   }
   .grid[aria-labelledby="home-spotlight"] .links a {
     min-height: 52px;
