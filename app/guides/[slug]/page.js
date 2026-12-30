@@ -23,6 +23,9 @@ export default async function Guide({params}){
      <div style={{color:"#68d1ff",fontSize:13,fontWeight:800,letterSpacing:".1em"}}>BILLINGS HOMEOWNER GUIDE · OCTOBER 2026</div>
      <h1 style={{fontSize:"clamp(33px,6vw,49px)",lineHeight:1.15,letterSpacing:"-.035em",color:"#fff",margin:"15px 0"}}>How Much Does {topic} Cost in Billings, MT?</h1>
      <p style={{...para,fontSize:19}}>Planning a project in Billings, Laurel or Yellowstone County? Use this guide to understand the major cost drivers and compare bids from local professionals.</p>
+     {requestedSlug === "furnace-replacement-cost-billings-mt" && (
+       <p style={para}>Unsure whether you need a new furnace? <Link href="/hvac/furnace-repair" style={{color:"#48c5ff"}}>Find furnace repair in Billings</Link> and ask for a repair estimate to compare with replacement bids.</p>
+     )}
      <aside style={{background:"#102638",border:"1px solid #277ab0",borderRadius:16,padding:24,margin:"28px 0"}}>
        <div style={{fontSize:12,color:"#8cdaff",fontWeight:800,letterSpacing:".09em"}}>2026 RESEARCH-BASED BUDGET GUIDANCE</div>
        <div style={{fontSize:"clamp(26px,5vw,42px)",fontWeight:800,color:"#fff",margin:"9px 0"}}>{cost}</div>
