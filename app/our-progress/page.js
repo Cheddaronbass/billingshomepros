@@ -9,6 +9,8 @@ const groups = [
   {
     title: "What we've improved",
     items: [
+      "December 30, 2026 — Searches for roof leaks, painting contractors and fencing contractors now lead to the right trade. The furnace replacement cost guide also links to local repair options.",
+      "December 27, 2026 — Added a Featured Contractors shortcut below the homepage search box and made contact buttons easier to find on Spotlight cards.",
       "December 17, 2026 — Reviewed logos across 166 contractor listings and prepared 104 updated images. We added darker backgrounds where light lettering was hard to read.",
       "December 17, 2026 — Contractor profiles now show larger logos and put contact buttons above service details, with the free listing invitation below.",
       "December 7, 2026 — Made contractor logos larger in the directory on phones and computers, without cropping the original artwork.",
@@ -56,7 +58,7 @@ export default function OurProgressPage() {
           <p style={{ color: "#527080", fontWeight: 700, fontSize: 15, letterSpacing: 1, textTransform: "uppercase", marginBottom: 8 }}>Weekly Progress &amp; Transparency Report</p>
           <h1 style={{ fontSize: "clamp(30px, 6vw, 44px)", lineHeight: 1.12, margin: "0 0 12px" }}>Our Progress &amp; Partnership Promise</h1>
           <p style={{ fontSize: "clamp(18px, 3vw, 21px)", lineHeight: 1.45, margin: 0 }}>Our promise is to report what we actually improve, distinguish completed work from plans, and never guarantee rankings or leads. We review search performance weekly and keep looking for practical ways to help more homeowners discover local professionals.</p>
-          <p style={{ fontSize: 15, color: "#526575", margin: "12px 0 0" }}>Last published: December 7, 2026</p>
+          <p style={{ fontSize: 15, color: "#526575", margin: "12px 0 0" }}>Last published: December 30, 2026</p>
         </header>
         <div style={{ display: "grid", gap: 14 }}>
           {groups.map((group) => (
