@@ -62,6 +62,13 @@ export default function HomeSearch() {
     ) {
       destination = "/plumbing?service=drain-sewer";
 
+    // ROOFING — Repair
+    } else if (
+      query.includes("roof repair") ||
+      /\b(?:leak(?:y|ing)? roof|roof (?:is )?leak\w*)\b/.test(query)
+    ) {
+      destination = "/roofing?service=roof-repair";
+
     // PLUMBING — General
     } else if (
       query.includes("plumb") ||
@@ -141,14 +148,6 @@ export default function HomeSearch() {
     ) {
       destination = "/roofing?service=storm-damage";
 
-    // ROOFING — Repair
-    } else if (
-      query.includes("roof repair") ||
-      query.includes("leaking roof") ||
-      query.includes("roof leak")
-    ) {
-      destination = "/roofing?service=roof-repair";
-
     // ROOFING — Replacement
     } else if (
       query.includes("roof replacement") ||
@@ -195,12 +194,6 @@ export default function HomeSearch() {
       destination =
         "/contractors-remodeling?service=remodeling";
 
-    // CONTRACTORS — General
-    } else if (
-      query.includes("contractor") ||
-      query.includes("construction")
-    ) {
-      destination = "/contractors-remodeling";
     // LANDSCAPING — Common homeowner searches
     } else if (
       /\b(landscap\w*|lawn|mow\w*|grass|sprinkler\w*|irrigation|sod|yard|tree|trees|stump|shrubs?|bushes|hardscap\w*|retaining wall)\b/.test(query)
@@ -230,6 +223,13 @@ export default function HomeSearch() {
       /\b(handyman|handywoman|handyperson|drywall|sheetrock|odd jobs?|home maintenance|home repair\w*|small repairs?|fix\s+(?:my|a|the)|door repair|door installation|shelving|mount tv|tv mounting)\b/.test(query)
     ) {
       destination = "/handyman";
+
+    // CONTRACTORS — General
+    } else if (
+      query.includes("contractor") ||
+      query.includes("construction")
+    ) {
+      destination = "/contractors-remodeling";
     }
 
     if (destination) {
